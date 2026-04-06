@@ -385,6 +385,14 @@ class KnowledgeTable:
         except Exception:
             return None
 
+    def get_knowledge_owner_map(self, ids: list[str], db: Optional[Session] = None) -> dict[str, str]:
+        """Return {knowledge_id: user_id} for IDs that exist. Single IN() query."""
+        if not ids:
+            return {}
+        with get_db_context(db) as db:
+            rows = db.query(Knowledge.id, Knowledge.user_id).filter(Knowledge.id.in_(ids)).all()
+            return {row[0]: row[1] for row in rows}
+
     def get_knowledge_by_id_and_user_id(
         self, id: str, user_id: str, db: Optional[Session] = None
     ) -> Optional[KnowledgeModel]:
