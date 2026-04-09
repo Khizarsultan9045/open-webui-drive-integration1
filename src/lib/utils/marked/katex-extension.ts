@@ -71,7 +71,7 @@ function hasAllowedTrailingChar(src: string, index: number) {
 }
 
 function hasBlockTrailingChar(src: string, index: number) {
-	return index >= src.length || src.charAt(index) === '\n';
+	return /^(?:[ \t]*\r?\n|$)/.test(src.slice(index));
 }
 
 function findDisplayMathEnd(src: string, startIndex: number) {

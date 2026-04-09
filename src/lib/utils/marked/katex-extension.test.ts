@@ -49,6 +49,26 @@ describe('katex-extension', () => {
 		});
 	});
 
+	it('treats trailing spaces before newline as a block boundary', () => {
+		const tokens = createMarked().lexer('$$x^2$$   \nnext line');
+
+		expect(tokens[0]).toMatchObject({
+			type: 'blockKatex',
+			text: 'x^2',
+			displayMode: true
+		});
+	});
+
+	it('treats CRLF after closing $$ as a block boundary', () => {
+		const tokens = createMarked().lexer('$$x^2$$\r\nnext line');
+
+		expect(tokens[0]).toMatchObject({
+			type: 'blockKatex',
+			text: 'x^2',
+			displayMode: true
+		});
+	});
+
 	it('leaves stray $$ as plain text', () => {
 		const tokens = createMarked().lexer('stray $$ delimiter');
 
